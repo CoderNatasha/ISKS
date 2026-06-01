@@ -15,7 +15,7 @@ void handle_root() {
   // strežnik klientu (Chrome, firefox...) pošlje kot odziv, t.j. response string "Pozdravljen svet...",
   // koda 200 predstavlja standardni odzov na uspešno HTTP zahtevo ("request")
 }
-
+ 
 
 void setup() {
   // put your setup code here, to run once:
