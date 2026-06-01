@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Primer z grafom</title>
+  </head>
+  <body>
+    Primer z grafom
+    <br />
+    <canvas
+      id="platno1"
+      width="800"
+      height="100"
+      style="border: 1px dashed #099999"
+    ></canvas>
+    <br />
+
+    <script type="text/javascript">
+      "use strict"; // omogočimo delo z razredi ("class")
+
+      var graf1; // spremenljivka, ki predstavlja pprvi graf (objekt razreda graf)
+      var časovnik; // spremenljivka časovnik, za izvedbo simulacije
+
+      class Graf {
+        constructor(idPlatna) {
+          // "boilerplate" koda za platno
+          this.can1 = document.getElementById(idPlatna); // v html delu poiščemo platno1; spremenljivka can1 sedaj predstavlja platno1
+          this.plat1 = this.can1.getContext("2d"); // od tu dalje delamo s spremenljivko plat1 (za izris na platnu iz id "platno1")
+
+          this.plat1.strokeStyle = "#ff0000"; //  določimo barvo polnila, hex oblika #RRGGBB
+
+          this.x = new Array(); // ustvarimo novo tabelo x (polje), lahko bi zapisali tudi var x = []; (spremenljivka tipa Array)
+          this.y = new Array(); // ustvarimo novo tabelo y (polje), lahko bi zapisali tudi var y = []; (spremenljivka tipa Array)
+
+          this.maxGrafX = this.can1.width; // maksimum po abscisi
+          this.maxGrafY = this.can1.height; // maksimum po ordinati
+
+          // napolnimo polje x
+          for (var i = 0; i < this.maxGrafX; i++) {
+            this.x[i] = i;
+          }
+        }
+
+        dodajVrednostAliBrišiInDodaj(yVrednost) {
+          if (this.y.length == this.maxGrafX + 1) {
+            // če je platno veliko 10*10, imamo 11*11 točk, zaradi tega "+1"
+            this.y.splice(0, 1); // v primeru, da je tabela vrednost polna, na mestu 0 v tabeli y brišemo eno vrednost
+            this.y[this.maxGrafX] = yVrednost; // novo vrednost dodamo na koncu polja
+          } else {
+            // če polje z vrednostmi še ni polno
+            this.y.push(yVrednost); // če tabela y še ni polna, potisnemo novo vrednost v polje
+          }
+        }
+
+        izriši(yVrednost) {
+          this.dodajVrednostAliBrišiInDodaj(yVrednost);
+          this.plat1.clearRect(0, 0, this.maxGrafX, this.maxGrafY); // pobrišemo platno
+
+          this.plat1.beginPath(); // začetek izrisa
+
+          for (var i = 0; i < this.y.length; i++) {
+            this.plat1.lineTo(this.x[i], this.y[i] * this.maxGrafY);
+          }
+          this.plat1.stroke(); // funkcija za prikaz črte na platnu
+        }
+      }
+
+      function zanka() {
+        graf1.izriši(Math.random());
+        časovnik = setTimeout(zanka, 10); // na 10 ms ponavljamo funkcijo zanka
+      }
+
+      graf1 = new Graf("platno1"); // ustvarimo graf1 kot objekt razreda Graf
+      zanka();
+    </script>
+  </body>
+</html>
