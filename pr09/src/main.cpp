@@ -3,8 +3,8 @@
 #include <WebSocketsClient.h>
 #include <ArduinoJson.h>
 
-const char* ssid = "BANANASPLIT";
-const char* password = "NeaMiSeriP0Wifiji";
+const char* ssid = "***";
+const char* password = "***";
 
 int portNumber = 8811; // prkeo vrat 8811 se bo esp32 povezal na node.js strežnik
 
@@ -89,7 +89,7 @@ void setup() {
   Serial.println(WiFi.getMode());
 
   // poženemo WebSocket strežnik in določimo "callback" funkcijo, ki se izvede ob vsakem dogodku
-  webSocket.begin("192.168.1.84", portNumber); // priključimo se na node.js strežnik na IP naslovu 192..., port 8811
+  webSocket.begin("***", portNumber); // priključimo se na node.js strežnik na IP naslovu 192..., port 8811
   delay(1000);
   webSocket.onEvent(onWebSocketEvent);
 

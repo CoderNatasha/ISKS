@@ -1,8 +1,8 @@
 #include <Arduino.h>
 #include <Wifi.h>
 
-const char* ssid = "BANANASPLIT";
-const char* password = "NeaMiSeriP0Wifiji";
+const char* ssid = "***";
+const char* password = "***";
  
 void setup() {
   // put your setup code here, to run once:

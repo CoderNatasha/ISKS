@@ -10,7 +10,7 @@
     <button onclick="prižgi()">Prižgi LED</button>
     <button onclick="ugasni()">Ugasni LED</button>
     <script>
-      let povezava = new WebSocket("ws://192.168.1.72:81/"); // vzpostavitev povezave preko spletnega vtičnika WebSocket
+      let povezava = new WebSocket("ws://***:81/"); // vzpostavitev povezave preko spletnega vtičnika WebSocket
 
       function prižgi() {
         povezava.send("1"); // na strežnik pošljemo sporočilo z "1"

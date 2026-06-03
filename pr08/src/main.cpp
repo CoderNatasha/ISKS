@@ -2,8 +2,8 @@
 #include <WiFi.h>
 #include <WebSocketsClient.h>
 
-const char* ssid = "BANANASPLIT";
-const char* password = "NeaMiSeriP0Wifiji";
+const char* ssid = "***";
+const char* password = "***";
 
 int portNumber = 8811; // preko vrat 8811 se bo esp32 povezal na node.js strežnik
 
@@ -25,7 +25,7 @@ void setup() {
   Serial.println(WiFi.localIP()); // izpišemo IP naslov, ki ga je modul dobil od Wifi omrežja
 
   // poženemo WebSocket strežnik in določimo "callback" funkcijo, ki se izvede ob vsakem dogodku
-  webSocket.begin("192.168.1.84", portNumber); // priključimo se na node.js strežnik na IP naslovu 192..., port 8811
+  webSocket.begin("***", portNumber); // priključimo se na node.js strežnik na IP naslovu 192..., port 8811
   
   // ta del kode uporabimo kot indikator, da se je program prenesel na ESP32 modul, modra LED dioda bo dvakrat utripnila
   pinMode(LED1pin, OUTPUT); // pin (nožica) št. 2 bo uporabljen kot digitalni izhod (na nožici 2 je povezana vgrajena LD dioda na esp32)

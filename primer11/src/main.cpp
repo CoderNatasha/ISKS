@@ -3,8 +3,8 @@
 #include <WebServer.h>
 #include <WebSocketsServer.h>
 
-const char* ssid = "BANANASPLIT";
-const char* password = "NeaMiSeriP0Wifiji";
+const char* ssid = "***";
+const char* password = "***";
 
 // ustvarimo objekt razreda WebServer, port 80 je prednastavljeni port za HTTP strežnike
 WebServer server(80); // objekt server razreda WebServes (http port 80)
@@ -31,7 +31,7 @@ const char HTML[] PROGMEM = R"rawliteral(
     <button onclick="prižgi()">Prižgi LED</button>
     <button onclick="ugasni()">Ugasni LED</button>
     <script>
-      let povezava = new WebSocket("ws://192.168.1.78:81/");
+      let povezava = new WebSocket("ws://***:81/");
 
       function prižgi() {
         povezava.send('1');

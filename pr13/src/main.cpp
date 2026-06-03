@@ -3,8 +3,8 @@
 #include <WebSocketsClient.h>
 #include <ArduinoJson.h>
 
-const char* ssid ="WDoma1";
-const char* password = "07081952";
+const char* ssid ="***";
+const char* password = "***";
 
 int portNumber = 8811; // preko vrat 8811 se bo esp32 povezal na node.js strežnik
 WebSocketsClient webSocket; // ustvarimo objekt za delo s spletno vtičnico
@@ -46,7 +46,7 @@ void setup() {
   digitalWrite(2, LOW); // na pin 2 zapišemo nizko vrednost (LED dioda se ugasne)
   delay(250); // počakamo 250ms
 
-  webSocket.begin("192.168.1.84", portNumber); // priključimo se na node.js strežnik na IP naslovu 192...
+  webSocket.begin("***", portNumber); // priključimo se na node.js strežnik na IP naslovu 192...
 
 }
 

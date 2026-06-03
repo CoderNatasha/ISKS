@@ -2,8 +2,8 @@
 #include <Wifi.h>
 #include <WebServer.h>
 
-const char* ssid = "BANANASPLIT";
-const char* password = "NeaMiSeriP0Wifiji";
+const char* ssid = "***";
+const char* password = "***";
 
 // ustvarimo objekt razreda WebServer, port 80 je prednastavljeni port za HTTP strežnike
 WebServer server(80); // objekt server razreda WebServes (http port 80)
